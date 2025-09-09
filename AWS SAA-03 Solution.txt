@@ -326,13 +326,17 @@ D. Enable AWS Shield Advanced and assign the ELB to it.
 AWS Shield Advanced provides expanded DDoS attack protection for your Amazon EC2 instances, Elastic Load Balancing load balancers, CloudFront distributions, Route 53 hosted zones, and AWS Global Accelerator standard accelerators.
 ----------------------------------------------------------------------------------
 
-36] 
+36] A company is building an application in the AWS Cloud. The application will store data in Amazon S3 buckets in two AWS Regions. The company must use an AWS Key Management Service (AWS KMS) customer managed key to encrypt all data that is stored in the S3 buckets. The data inboth S3 buckets must be encrypted and decrypted with the same KMS key. The data and the key must be stored in each of the two Regions.
+Which solution will meet these requirements with the LEAST operational overhead?
 
+B. Create a customer managed multi region KMS key. Create an S3 bucket in each region, configure replication between the S3 buckets. Configure the application to use the KMS key with client-side encryption. 
 
-
-
-
-
+Create a customer managed symmetric multi-Region key in the first AWS Region, designating it as the primary key.
+In the second AWS Region, create a replica of the multi-Region key. This replica will have the same key material and key ID as the primary key.
+Create an S3 bucket in each of the two AWS Regions.
+Configure the S3 bucket in the first Region for default encryption using the primary multi-Region KMS key.
+Configure the S3 bucket in the second Region for default encryption using the replica multi-Region KMS key.
+Set up S3 Cross-Region Replication (CRR) between the two buckets. Because the same key material is used in both regions, S3 can decrypt and re-encrypt data during replication transparently. 
 
 
 37] A company recently launched a variety of new workloads on Amazon EC2 instances in its AWS account. The company needs to create a strategy to access and administer the instances remotely and securely. The company needs to implement a repeatable process that works with native AWS services and follows the AWS Well-Architected Framework.
